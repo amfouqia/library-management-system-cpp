@@ -1,0 +1,593 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int firstID = 101;
+int lastID = 112;
+
+string title101 = "The Alchemist";
+string title102 = "To Kill a Mockingbird";
+string title103 = "Notes from Underground";
+string title104 = "Pride and Prejudice";
+string title105 = "The Great Gatsby";
+string title106 = "A Brief History of Time";
+string title107 = "The Catcher in the Rye";
+string title108 = "Brave New World";
+string title109 = "The Hobbit";
+string title110 = "Crime and Punishment";
+string title111 = "Animal Farm";
+string title112 = "The Kite Runner";
+
+string author101 = "Paulo Coelho";
+string author102 = "Harper Lee";
+string author103 = "Fyodor Dostoyevsky";
+string author104 = "Jane Austen";
+string author105 = "F. Scott Fitzgerald";
+string author106 = "Stephen Hawking";
+string author107 = "J.D. Salinger";
+string author108 = "Aldous Huxley";
+string author109 = "J.R.R. Tolkien";
+string author110 = "Fyodor Dostoyevsky";
+string author111 = "George Orwell";
+string author112 = "Khaled Hosseini";
+
+bool avail101 = true, avail102 = true, avail103 = false, avail104 = true;
+bool avail105 = true, avail106 = false, avail107 = true, avail108 = true;
+bool avail109 = false, avail110 = true, avail111 = true, avail112 = true;
+
+int days101 = 0, days102 = 0, days103 = 7, days104 = 0;
+int days105 = 0, days106 = 14, days107 = 0, days108 = 0;
+int days109 = 7, days110 = 0, days111 = 0, days112 = 0;
+
+bool isValidId(int id)
+{
+    return (id >= firstID && id <= lastID);
+}
+
+string getTitle(int id)
+{
+    switch (id)
+    {
+        case 101: return title101;
+        case 102: return title102;
+        case 103: return title103;
+        case 104: return title104;
+        case 105: return title105;
+        case 106: return title106;
+        case 107: return title107;
+        case 108: return title108;
+        case 109: return title109;
+        case 110: return title110;
+        case 111: return title111;
+        case 112: return title112;
+    }
+    return "";
+}
+
+string getAuthor(int id)
+{
+    switch (id)
+    {
+        case 101: return author101;
+        case 102: return author102;
+        case 103: return author103;
+        case 104: return author104;
+        case 105: return author105;
+        case 106: return author106;
+        case 107: return author107;
+        case 108: return author108;
+        case 109: return author109;
+        case 110: return author110;
+        case 111: return author111;
+        case 112: return author112;
+    }
+    return "";
+}
+
+bool getAvailability(int id)
+{
+    switch (id)
+    {
+        case 101: return avail101;
+        case 102: return avail102;
+        case 103: return avail103;
+        case 104: return avail104;
+        case 105: return avail105;
+        case 106: return avail106;
+        case 107: return avail107;
+        case 108: return avail108;
+        case 109: return avail109;
+        case 110: return avail110;
+        case 111: return avail111;
+        case 112: return avail112;
+    }
+    return false;
+}
+
+int getDueDays(int id)
+{
+    switch (id)
+    {
+        case 101: return days101;
+        case 102: return days102;
+        case 103: return days103;
+        case 104: return days104;
+        case 105: return days105;
+        case 106: return days106;
+        case 107: return days107;
+        case 108: return days108;
+        case 109: return days109;
+        case 110: return days110;
+        case 111: return days111;
+        case 112: return days112;
+    }
+    return 0;
+}
+
+void setBookState(int id, bool available, int dueDays)
+{
+    switch (id)
+    {
+        case 101: avail101 = available; days101 = dueDays; break;
+        case 102: avail102 = available; days102 = dueDays; break;
+        case 103: avail103 = available; days103 = dueDays; break;
+        case 104: avail104 = available; days104 = dueDays; break;
+        case 105: avail105 = available; days105 = dueDays; break;
+        case 106: avail106 = available; days106 = dueDays; break;
+        case 107: avail107 = available; days107 = dueDays; break;
+        case 108: avail108 = available; days108 = dueDays; break;
+        case 109: avail109 = available; days109 = dueDays; break;
+        case 110: avail110 = available; days110 = dueDays; break;
+        case 111: avail111 = available; days111 = dueDays; break;
+        case 112: avail112 = available; days112 = dueDays; break;
+    }
+}
+
+void printHeader()
+{
+    cout << "\n------------------------------------------------------------------------------\n";
+    cout << "ID   | Title                       | Author                | Status    | Due\n";
+    cout << "------------------------------------------------------------------------------\n";
+}
+
+void printBookRow(int id)
+{
+    string title = getTitle(id);
+    string author = getAuthor(id);
+
+    while (title.length() < 27)
+        title += ' ';
+    while (author.length() < 21)
+        author += ' ';
+
+    cout << id << " | " << title << " | " << author << " | ";
+    if (getAvailability(id))
+        cout << "Available | -";
+    else
+        cout << "Issued    | " << getDueDays(id) << " days";
+    cout << endl;
+}
+
+void displayCatalogue()
+{
+    cout << "\n=========== LIBRARY CATALOGUE ===========";
+    printHeader();
+    for (int id = firstID; id <= lastID; id++)
+        printBookRow(id);
+    cout << "------------------------------------------------------------------------------\n";
+}
+
+string toLowerCase(string text)
+{
+    for (int i = 0; i < text.length(); i++)
+    {
+        if (text[i] >= 'A' && text[i] <= 'Z')
+            text[i] = text[i] + 32;
+    }
+    return text;
+}
+
+int getValidMenuChoice(int lowestChoice, int highestChoice)
+{
+    int userChoice;
+
+    cout << "Enter your choice (" << lowestChoice << "-" << highestChoice << "): ";
+    cin >> userChoice;
+
+    while (userChoice < lowestChoice || userChoice > highestChoice)
+    {
+        cout << "Invalid choice! Enter a number from " << lowestChoice
+             << " to " << highestChoice << ": ";
+        cin >> userChoice;
+    }
+
+    return userChoice;
+}
+
+int getValidBookID()
+{
+    int bookID;
+
+    cout << "Enter Book ID (" << firstID << "-" << lastID << "): ";
+    cin >> bookID;
+
+    while (!isValidId(bookID))
+    {
+        cout << "Invalid Book ID! Enter a number from " << firstID
+             << " to " << lastID << ": ";
+        cin >> bookID;
+    }
+
+    return bookID;
+}
+
+int getValidMembershipChoice()
+{
+    int membershipChoice;
+
+    cout << "Enter your choice (1 or 2): ";
+    cin >> membershipChoice;
+
+    while (membershipChoice != 1 && membershipChoice != 2)
+    {
+        cout << "Invalid choice! Please enter 1 or 2: ";
+        cin >> membershipChoice;
+    }
+
+    return membershipChoice;
+}
+
+int getValidDays()
+{
+    int numberOfDays;
+
+    cout << "Enter number of days the book was kept: ";
+    cin >> numberOfDays;
+
+    while (numberOfDays < 0)
+    {
+        cout << "Invalid days! Enter 0 or a positive number: ";
+        cin >> numberOfDays;
+    }
+
+    return numberOfDays;
+}
+
+void searchById()
+{
+    int id;
+
+    cout << "Enter Book ID to search (" << firstID << "-" << lastID << "): ";
+    cin >> id;
+
+    while (id < 0)
+    {
+        cout << "Book ID cannot be negative. Enter Book ID again: ";
+        cin >> id;
+    }
+
+    if (isValidId(id))
+    {
+        cout << "\nBook found:";
+        printHeader();
+        printBookRow(id);
+        cout << "------------------------------------------------------------------------------\n";
+    }
+    else
+    {
+        cout << "\nNo records match Book ID " << id << ".\n";
+    }
+}
+
+void searchByTitleOrAuthor()
+{
+    string keyword;
+    int matches = 0;
+
+    cout << "Enter one keyword from the title or author: ";
+    cin >> keyword;
+
+    string key = toLowerCase(keyword);
+
+    for (int id = firstID; id <= lastID; id++)
+    {
+        string title = toLowerCase(getTitle(id));
+        string author = toLowerCase(getAuthor(id));
+
+        if (title.find(key) != string::npos || author.find(key) != string::npos)
+        {
+            if (matches == 0)
+            {
+                cout << "\nMatching records:";
+                printHeader();
+            }
+            printBookRow(id);
+            matches++;
+        }
+    }
+
+    if (matches == 0)
+    {
+        cout << "\nNo records match \"" << keyword << "\".\n";
+    }
+    else
+    {
+        cout << "------------------------------------------------------------------------------\n";
+        cout << matches << " record(s) found.\n";
+    }
+}
+
+void filterByAvailability(bool wantAvailable)
+{
+    int matches = 0;
+
+    for (int id = firstID; id <= lastID; id++)
+    {
+        if (getAvailability(id) == wantAvailable)
+        {
+            if (matches == 0)
+            {
+                if (wantAvailable)
+                    cout << "\nAvailable books:";
+                else
+                    cout << "\nIssued books:";
+                printHeader();
+            }
+            printBookRow(id);
+            matches++;
+        }
+    }
+
+    if (matches == 0)
+    {
+        if (wantAvailable)
+            cout << "\nNo records match: there are no available books right now.\n";
+        else
+            cout << "\nNo records match: there are no issued books right now.\n";
+    }
+    else
+    {
+        cout << "------------------------------------------------------------------------------\n";
+        cout << matches << " record(s) found.\n";
+    }
+}
+
+void searchMenu()
+{
+    int searchChoice;
+
+    do
+    {
+        cout << "\n------ SEARCH / FILTER ------\n";
+        cout << "1. Search by Book ID\n";
+        cout << "2. Search by Title / Author\n";
+        cout << "3. Show Available books\n";
+        cout << "4. Show Issued books\n";
+        cout << "5. Back to Main Menu\n";
+        searchChoice = getValidMenuChoice(1, 5);
+
+        if (searchChoice == 1)
+            searchById();
+        else if (searchChoice == 2)
+            searchByTitleOrAuthor();
+        else if (searchChoice == 3)
+            filterByAvailability(true);
+        else if (searchChoice == 4)
+            filterByAvailability(false);
+        else
+            cout << "Returning to main menu...\n";
+
+    } while (searchChoice != 5);
+}
+
+int manageMembership(int currentMembershipType, int currentBorrowedBooks)
+{
+    int standardMaxBooks = 2;
+    int standardReturnDays = 7;
+    int premiumMaxBooks = 4;
+    int premiumReturnDays = 14;
+
+    int membershipChoice;
+    int newMembershipType = currentMembershipType;
+
+    cout << "\n===== MEMBERSHIP MENU =====" << endl;
+    cout << "Current membership: ";
+    if (currentMembershipType == 1)
+        cout << "Standard" << endl;
+    else
+        cout << "Premium" << endl;
+
+    cout << "\n1. Standard Membership (up to " << standardMaxBooks
+         << " books, " << standardReturnDays << " days)" << endl;
+    cout << "2. Premium Membership  (up to " << premiumMaxBooks
+         << " books, " << premiumReturnDays << " days)" << endl;
+
+    membershipChoice = getValidMembershipChoice();
+
+    if (membershipChoice == 1)
+    {
+        if (currentBorrowedBooks > standardMaxBooks)
+        {
+            cout << "Cannot switch to Standard. You currently hold "
+                 << currentBorrowedBooks << " books, but the limit is "
+                 << standardMaxBooks << ". Return some books first." << endl;
+        }
+        else
+        {
+            newMembershipType = 1;
+            cout << "Membership changed to Standard." << endl;
+        }
+    }
+    else
+    {
+        newMembershipType = 2;
+        cout << "Membership changed to Premium." << endl;
+    }
+
+    return newMembershipType;
+}
+
+int issueBook(int bookID, bool bookAvailable, int currentBorrowedBooks, int maxBooksAllowed)
+{
+    if (!bookAvailable)
+    {
+        cout << "Book " << bookID << " is already issued." << endl;
+        return 0;
+    }
+
+    if (currentBorrowedBooks >= maxBooksAllowed)
+    {
+        cout << "Borrowing limit reached. Your membership allows only "
+             << maxBooksAllowed << " book(s) at a time." << endl;
+        return 0;
+    }
+
+    cout << "Book " << bookID << " issued successfully." << endl;
+    return 1;
+}
+
+int returnBook(int bookID, bool bookAvailable)
+{
+    int daysKept;
+
+    if (bookAvailable)
+    {
+        cout << "Book " << bookID << " is not issued, so it cannot be returned." << endl;
+        return -1;
+    }
+
+    daysKept = getValidDays();
+
+    cout << "Book " << bookID << " returned successfully." << endl;
+    return daysKept;
+}
+
+int calculateLateFine(int daysKept, int allowedReturnDays)
+{
+    int finePerLateDay = 10;
+
+    int lateDays;
+    int fineForThisReturn;
+
+    if (daysKept > allowedReturnDays)
+    {
+        lateDays = daysKept - allowedReturnDays;
+        fineForThisReturn = lateDays * finePerLateDay;
+
+        cout << "\nBook returned LATE by " << lateDays << " day(s)." << endl;
+        cout << "Fine for this return: Rs. " << fineForThisReturn << endl;
+    }
+    else
+    {
+        fineForThisReturn = 0;
+        cout << "\nBook returned on time. No fine." << endl;
+    }
+
+    return fineForThisReturn;
+}
+
+int main()
+{
+    int membershipType = 1;
+    int maxBooksAllowed = 2;
+    int allowedReturnDays = 7;
+    int currentBorrowedBooks = 0;
+    int totalSessionFines = 0;
+
+    int menuChoice;
+    int bookID;
+    int issueResult;
+    int daysKept;
+    int fineForThisReturn;
+
+    do
+    {
+        cout << "\n======= LIBRARY MANAGEMENT SYSTEM =======\n";
+        cout << "1. View Catalogue\n";
+        cout << "2. Search / Filter Books\n";
+        cout << "3. Issue a Book\n";
+        cout << "4. Return a Book\n";
+        cout << "5. Change Membership\n";
+        cout << "6. View My Membership and Fines\n";
+        cout << "7. Exit\n";
+        menuChoice = getValidMenuChoice(1, 7);
+
+        if (menuChoice == 1)
+        {
+            displayCatalogue();
+        }
+        else if (menuChoice == 2)
+        {
+            searchMenu();
+        }
+        else if (menuChoice == 3)
+        {
+            bookID = getValidBookID();
+
+            issueResult = issueBook(bookID, getAvailability(bookID), currentBorrowedBooks, maxBooksAllowed);
+
+            if (issueResult == 1)
+            {
+                setBookState(bookID, false, allowedReturnDays);
+                currentBorrowedBooks = currentBorrowedBooks + 1;
+                cout << "Return within " << allowedReturnDays << " days to avoid a fine." << endl;
+            }
+        }
+        else if (menuChoice == 4)
+        {
+            if (currentBorrowedBooks == 0)
+            {
+                cout << "You have not borrowed any books, so there is nothing to return." << endl;
+            }
+            else
+            {
+                bookID = getValidBookID();
+
+                daysKept = returnBook(bookID, getAvailability(bookID));
+
+                if (daysKept != -1)
+                {
+                    setBookState(bookID, true, 0);
+                    currentBorrowedBooks = currentBorrowedBooks - 1;
+
+                    fineForThisReturn = calculateLateFine(daysKept, allowedReturnDays);
+                    totalSessionFines = totalSessionFines + fineForThisReturn;
+                    cout << "Total fines this session: Rs. " << totalSessionFines << endl;
+                }
+            }
+        }
+        else if (menuChoice == 5)
+        {
+            membershipType = manageMembership(membershipType, currentBorrowedBooks);
+
+            if (membershipType == 1)
+            {
+                maxBooksAllowed = 2;
+                allowedReturnDays = 7;
+            }
+            else
+            {
+                maxBooksAllowed = 4;
+                allowedReturnDays = 14;
+            }
+        }
+        else if (menuChoice == 6)
+        {
+            cout << "\nMembership: ";
+            if (membershipType == 1)
+                cout << "Standard" << endl;
+            else
+                cout << "Premium" << endl;
+            cout << "Books borrowed: " << currentBorrowedBooks << " of " << maxBooksAllowed << endl;
+            cout << "Return window: " << allowedReturnDays << " days" << endl;
+            cout << "Total fines this session: Rs. " << totalSessionFines << endl;
+        }
+        else
+        {
+            cout << "\nThank you! Total fines this session: Rs. " << totalSessionFines << endl;
+        }
+
+    } while (menuChoice != 7);
+
+    return 0;
+}
